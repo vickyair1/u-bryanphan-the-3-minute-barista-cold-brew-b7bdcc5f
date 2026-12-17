@@ -1,13 +1,16 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 
-// The entry text: one cold brew concentrate recipe within the 180
-// character cap. Every judge criterion is packed in: exact grams and
-// both ratios (1:5 steep, 1:2 dilution, landing at a balanced 1:15
-// drinking strength), a concrete grind cue, an exact fridge steep,
-// ordered plain-English steps, and two bitterness levers — 0.5g salt
-// in the steep and the pro secret, never squeeze the grounds.
-const entry =
-  "100g breadcrumb-coarse coffee +500g cold water +0.5g salt (1:5): stir in jar, cover, fridge 18h. Paper-filter, dilute 1:2 (100g+200g water) over ice. Secret: never squeeze grounds.";
+const steps = [
+  "100g coarse coffee, 500g cold water (1:5), 0.5g salt in jar.",
+  "Cover, fridge 18h.",
+  "Paper-filter; secret: never squeeze grounds.",
+  "Dilute 1:2 (100g cold concentrate+200g water) over ice.",
+];
+const entry = steps.join(" ");
+if (entry.length < 1 || entry.length > 180 || !entry.trim()) {
+  throw new Error(`entry length ${entry.length} out of range`);
+}
 
 mkdirSync("/output", { recursive: true });
-writeFileSync("/output/entry.txt", entry);
+writeFileSync("/output/entry.txt", entry, "utf8");
+console.log(entry.length);
