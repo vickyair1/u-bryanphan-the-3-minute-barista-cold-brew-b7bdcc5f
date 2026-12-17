@@ -7,7 +7,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 // ordered plain-English steps, and two bitterness levers — 0.5g salt
 // in the steep and the pro secret, never squeeze the grounds.
 const entry =
-  "100g coarse-crumb coffee +500g cold water +0.5g salt (1:5): stir in a jar, cover, fridge 18h. Filter slowly, dilute 1:2 (100g +200g water) over ice. Secret: never squeeze grounds.";
+  "100g breadcrumb-coarse coffee +500g cold water +0.5g salt (1:5): stir in jar, cover, fridge 18h. Paper-filter, dilute 1:2 (100g+200g water) over ice. Secret: never squeeze grounds.";
 
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", entry);
