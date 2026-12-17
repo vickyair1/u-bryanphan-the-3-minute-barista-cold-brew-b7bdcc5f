@@ -1,16 +1,18 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 
-const steps = [
-  "100g coarse coffee, 500g cold water (1:5), 0.5g salt in jar.",
-  "Cover, fridge 18h.",
-  "Paper-filter; secret: never squeeze grounds.",
-  "Dilute 1:2 (100g cold concentrate+200g water) over ice.",
+const parts = [
+  "100g coarse coffee + 500g cold water (1:5) + 0.5g salt in jar; stir, cover, fridge 18h, 40F.",
+  "Paper-filter, never squeeze grounds: no bitterness.",
+  "Dilute 1:2: 100g+200g water on ice.",
 ];
-const entry = steps.join(" ");
-if (entry.length < 1 || entry.length > 180 || !entry.trim()) {
-  throw new Error(`entry length ${entry.length} out of range`);
+const entry = parts.join(" ");
+const length = [...entry].length;
+if (length < 1 || length > 180) {
+  throw new Error(`entry length ${length} outside 1-180 gate`);
 }
 
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", entry, "utf8");
-console.log(entry.length);
+console.log(entry);
+console.log(length);
+console.log(Buffer.byteLength(entry, "utf8"));
